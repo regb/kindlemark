@@ -1,0 +1,96 @@
+{
+ "terrains":[
+  {"id": "deep", "name": "Deep water", "yields": {"food": 1}, "water": true, "deep": true},
+  {"id": "shelf", "name": "Coast", "yields": {"food": 2, "gold": 1}, "water": true},
+  {"id": "moss", "name": "Grassland", "yields": {"food": 2}},
+  {"id": "gravel", "name": "Plains", "yields": {"food": 1, "production": 1}},
+  {"id": "peat", "name": "Marsh", "yields": {"food": 1, "production": 1}, "rough": true},
+  {"id": "cinder", "name": "Ash", "yields": {"production": 1, "science": 1}},
+  {"id": "frost", "name": "Snow", "yields": {"food": 1}},
+  {"id": "torbase", "name": "Mountain", "yields": {}, "blocked": true}
+ ],
+ "covers":[
+  {"id": "oldwood", "name": "Forest", "yields": {"production": 1}, "rough": true, "shelter": 25, "on": ["moss", "gravel", "frost"]},
+  {"id": "ridge", "name": "Hills", "yields": {"production": 2, "food": -1}, "rough": true, "shelter": 25, "on": ["moss", "gravel", "cinder", "frost"]},
+  {"id": "reeds", "name": "Reeds", "yields": {"food": 1}, "on": ["peat"]},
+  {"id": "glowcap", "name": "Glowcaps", "yields": {"science": 1}, "on": ["moss", "peat"]},
+  {"id": "ruins", "name": "Ruins", "yields": {"science": 2}, "shelter": 10, "on": ["gravel", "cinder"]}
+ ],
+ "resources":[
+  {"id": "tallow", "name": "Cattle", "yields": {"food": 2}, "on": ["moss", "gravel"]},
+  {"id": "ore", "name": "Ore", "yields": {"production": 2}, "on": ["gravel", "cinder", "frost"]},
+  {"id": "riding", "name": "Riding birds", "yields": {"production": 1, "gold": 1}, "on": ["moss", "gravel"]},
+  {"id": "dayglass", "name": "Dayglass", "yields": {"science": 2}, "on": ["cinder", "frost"]},
+  {"id": "honey", "name": "Honey", "yields": {"food": 1, "gold": 1}, "on": ["moss"]},
+  {"id": "dye", "name": "Dye", "yields": {"gold": 2}, "on": ["peat", "moss"]},
+  {"id": "shoalfish", "name": "Fish", "yields": {"food": 2}, "on": ["shelf"]},
+  {"id": "incense", "name": "Incense", "yields": {"gold": 3}, "on": ["cinder", "peat"]}
+ ],
+ "improvements":[
+  {"id": "terrace", "name": "Farm", "yields": {"food": 1}, "better": {"tech": "irrigation", "yields": {"food": 1}}, "turns": 3, "terrains": ["moss", "gravel", "peat"], "covers": ["reeds"], "bare": true},
+  {"id": "pit", "name": "Mine", "yields": {"production": 2}, "turns": 4, "tech": "mining", "terrains": ["moss", "gravel", "cinder", "frost"], "covers": ["ridge"]},
+  {"id": "burner", "name": "Lumber camp", "yields": {"production": 1, "gold": 1}, "turns": 3, "tech": "mining", "terrains": ["moss", "gravel", "frost"], "covers": ["oldwood"]},
+  {"id": "garden", "name": "Glow garden", "yields": {"science": 1, "gold": 1}, "turns": 3, "tech": "writing", "terrains": ["moss", "peat"], "covers": ["glowcap"]},
+  {"id": "dig", "name": "Dig", "yields": {"science": 2}, "turns": 4, "tech": "writing", "terrains": ["gravel", "cinder"], "covers": ["ruins"]},
+  {"id": "beacon", "name": "Lamp post", "yields": {}, "turns": 3, "light": 2, "tech": "lamps", "terrains": ["moss", "gravel", "peat", "cinder", "frost"], "covers": ["oldwood", "ridge", "reeds", "glowcap", "ruins"], "bare": true}
+ ],
+ "buildings":[
+  {"id": "granary", "name": "Granary", "cost": 40, "tech": "storage", "yields": {"food": 2}},
+  {"id": "workshop", "name": "Workshop", "cost": 45, "tech": "mining", "yields": {"production": 2}},
+  {"id": "library", "name": "Library", "cost": 50, "tech": "writing", "yields": {"science": 2}, "percent": {"science": 25}},
+  {"id": "market", "name": "Market", "cost": 60, "tech": "currency", "yields": {"gold": 2}, "percent": {"gold": 25}},
+  {"id": "lamphouse", "name": "Lamp house", "cost": 45, "tech": "lamps", "light": 1},
+  {"id": "walls", "name": "Walls", "cost": 50, "tech": "masonry", "defense": 40},
+  {"id": "forge", "name": "Forge", "cost": 80, "tech": "iron", "percent": {"production": 25}, "after": "workshop"},
+  {"id": "school", "name": "School", "cost": 100, "tech": "schools", "percent": {"science": 50}, "after": "library"},
+  {"id": "aqueduct", "name": "Aqueduct", "cost": 80, "tech": "irrigation", "yields": {"food": 2}, "percent": {"food": 15}, "after": "granary"},
+  {"id": "lighthouse", "name": "Great lamp", "cost": 110, "tech": "optics", "light": 1, "after": "lamphouse"},
+  {"id": "lanternframe", "name": "Lantern frame", "cost": 220, "tech": "masonry", "unique": true},
+  {"id": "lanternlens", "name": "Lantern lens", "cost": 320, "tech": "optics", "unique": true, "after": "lanternframe"},
+  {"id": "lanternflame", "name": "Lantern flame", "cost": 450, "tech": "sunstone", "unique": true, "after": "lanternlens", "wins": true}
+ ],
+ "troops":[
+  {"id": "settler", "name": "Settlers", "cost": 32, "moves": 2, "strength": 0, "body": "foot", "arm": "none", "gear": "packs", "founds": true},
+  {"id": "worker", "name": "Workers", "cost": 24, "moves": 2, "strength": 0, "body": "foot", "arm": "none", "gear": "tools", "builds": true},
+  {"id": "scout", "name": "Scouts", "cost": 12, "moves": 3, "strength": 4, "body": "foot", "arm": "clubs", "gear": "torch", "explores": true, "sight": 3, "light": 1},
+  {"id": "warrior", "name": "Warriors", "cost": 20, "moves": 2, "strength": 8, "body": "foot", "arm": "clubs", "gear": ""},
+  {"id": "archer", "name": "Archers", "cost": 40, "moves": 2, "strength": 8, "body": "foot", "arm": "bows", "gear": "", "tech": "archery", "range": 2},
+  {"id": "spearman", "name": "Spearmen", "cost": 45, "moves": 2, "strength": 11, "body": "foot", "arm": "pikes", "gear": "", "tech": "bronze", "against": {"rider": 50}},
+  {"id": "rider", "name": "Riders", "cost": 60, "moves": 4, "strength": 12, "body": "birds", "arm": "blades", "gear": "", "tech": "riding"},
+  {"id": "swordsman", "name": "Swordsmen", "cost": 70, "moves": 2, "strength": 16, "body": "heavy", "arm": "blades", "gear": "", "tech": "iron"},
+  {"id": "gunner", "name": "Gunners", "cost": 90, "moves": 2, "strength": 18, "body": "foot", "arm": "guns", "gear": "", "tech": "powder", "range": 2},
+  {"id": "boat", "name": "Boats", "cost": 50, "moves": 4, "strength": 10, "body": "boats", "arm": "bows", "gear": "", "tech": "sailing", "range": 2, "water": true},
+  {"id": "wisp", "name": "Wisp", "cost": 0, "moves": 2, "strength": 6, "body": "foot", "arm": "none", "gear": "", "dark": true},
+  {"id": "lurk", "name": "Lurker", "cost": 0, "moves": 2, "strength": 10, "body": "foot", "arm": "none", "gear": "", "dark": true},
+  {"id": "spitter", "name": "Spitter", "cost": 0, "moves": 2, "strength": 9, "body": "foot", "arm": "none", "gear": "", "range": 2, "dark": true},
+  {"id": "colossus", "name": "Colossus", "cost": 0, "moves": 1, "strength": 18, "body": "foot", "arm": "none", "gear": "", "dark": true}
+ ],
+ "techs":[
+  {"id": "storage", "name": "Storage", "cost": 16, "after": [], "row": 1},
+  {"id": "mining", "name": "Mining", "cost": 16, "after": [], "row": 5},
+  {"id": "archery", "name": "Archery", "cost": 20, "after": [], "row": 8},
+  {"id": "lamps", "name": "Lampcraft", "cost": 24, "after": [], "row": 10},
+  {"id": "bronze", "name": "Bronze", "cost": 40, "after": ["mining"], "row": 4},
+  {"id": "writing", "name": "Writing", "cost": 40, "after": ["storage"], "row": 0},
+  {"id": "sailing", "name": "Sailing", "cost": 44, "after": ["storage"], "row": 2},
+  {"id": "masonry", "name": "Masonry", "cost": 52, "after": ["mining"], "row": 6},
+  {"id": "currency", "name": "Currency", "cost": 90, "after": ["writing"], "row": 0},
+  {"id": "riding", "name": "Riding", "cost": 84, "after": ["archery"], "row": 8},
+  {"id": "iron", "name": "Iron", "cost": 130, "after": ["bronze"], "row": 4},
+  {"id": "irrigation", "name": "Irrigation", "cost": 130, "after": ["masonry"], "row": 6},
+  {"id": "schools", "name": "Schools", "cost": 190, "after": ["writing", "currency"], "row": 0},
+  {"id": "optics", "name": "Optics", "cost": 280, "after": ["lamps", "schools"], "row": 8},
+  {"id": "powder", "name": "Powder", "cost": 320, "after": ["iron", "schools"], "row": 2},
+  {"id": "sunstone", "name": "Sunstone", "cost": 420, "after": ["optics", "irrigation"], "row": 7}
+ ],
+ "nations":[
+  {"id": "ashen", "name": "The Ashen Vale", "leader": "Ilse Corrow", "color": "d9653b", "cities": ["Emberwick", "Corrow", "Sootfall", "Last Hearth", "Grey Ford", "Cindermere", "Oldcoal", "Tallowgate"]},
+  {"id": "tidal", "name": "The Tidal Houses", "leader": "Osk Merrin", "color": "3f8fd0", "cities": ["Merrin", "Saltlamp", "Low Quay", "Drumhaven", "Bellwater", "Nine Piers", "Wrack", "Foam Gate"]},
+  {"id": "torfolk", "name": "The Torfolk", "leader": "Bruna Hask", "color": "8d8fa8", "cities": ["Haskstone", "Underledge", "Cairn", "Highcut", "Scree", "Anvil Rest", "Shelter", "Granite Door"]},
+  {"id": "moth", "name": "The Moth Court", "leader": "The Pale Regent", "color": "c9b3e6", "cities": ["Chrysalis", "Silkwater", "Dustwing", "Luna Steps", "Softlight", "Veilmoor", "Hushmere", "Nightbloom"]},
+  {"id": "striders", "name": "The Long Walk", "leader": "Tamsin Aye", "color": "5fae6b", "cities": ["Aye's Rest", "Waymark", "Farcamp", "Threeroads", "Stilts", "Windbreak", "Halfway", "Turnback"]},
+  {"id": "glass", "name": "The Glass Synod", "leader": "Idrin Vay", "color": "58c9c0", "cities": ["Clarity", "Vay", "Prism", "Sandlight", "Kilnheart", "Lens", "Shard", "Meridian"]},
+  {"id": "red", "name": "The Red Muster", "leader": "Dov Arrask", "color": "b8303c", "cities": ["Arrask", "Muster", "Redgate", "Bloodmoss", "Picket", "Standfast", "Halberd", "Siegehall"]},
+  {"id": "hollow", "name": "The Hollow Crown", "leader": "Wyn Sable", "color": "e0b94a", "cities": ["Sable", "Crownless", "Oathford", "Empty Throne", "Heirloom", "Gilt", "Candlemass", "Vow"]}
+ ]
+}

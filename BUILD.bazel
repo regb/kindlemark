@@ -1,0 +1,233 @@
+load("@rules_scala//scala:scala.bzl", "scala_binary", "scala_test")
+load("@sgl//bazel:cross.bzl", "scala_library")
+load("@sgl//bazel:scala_opts.bzl", "SGL_SCALACOPTS")
+load("@sgl//bazel:scalajs.bzl", "scalajs_module")
+load("@sgl//bazel/sgl:assets.bzl", "sgl_audio_assets", "sgl_drawable_assets", "sgl_font_assets", "sgl_text_assets", "sgl_texture_atlas")
+load("@sgl//bazel/sgl:defs.bzl", "sgl_core_library", "sgl_desktop_lwjgl_app", "sgl_desktop_native_app", "sgl_html5_opengl_app")
+
+# The rules of the game as a state that never changes and commands that make
+# another one. It needs nothing of SGL.
+scala_library(
+    name = "game",
+    srcs = glob(["game/*.scala"]),
+)
+
+scala_test(
+    name = "game-test",
+    size = "medium",
+    srcs = glob(["game_test/*.scala"]),
+    data = ["assets/text/game.json"],
+    scalacopts = SGL_SCALACOPTS,
+    deps = [
+        ":game",
+    ],
+)
+
+# The same in JavaScript, to see that it plays the same games:
+# node game_js/check.mjs bazel-bin/crosscheck.js
+scalajs_module(
+    name = "crosscheck",
+    srcs = [
+        "game_js/Main.scala",
+        "game_test/CrossCheck.scala",
+    ],
+    output_name = "crosscheck.js",
+    deps = [
+        ":game",
+        # It brings the library of Scala 3 for JavaScript.
+        "@maven//:org_scala_js_scalajs_dom_sjs1_3",
+    ],
+)
+
+# Whole games that play themselves.
+scala_binary(
+    name = "selfplay",
+    srcs = [
+        "game_test/Fixtures.scala",
+        "game_test/SelfPlay.scala",
+    ],
+    data = ["assets/text/game.json"],
+    main_class = "kindlemark.game.SelfPlay",
+    scalacopts = SGL_SCALACOPTS,
+    deps = [":game"],
+)
+
+# Pictures and sounds are made by tools/Art.java and tools/audio.py.
+sgl_drawable_assets(
+    name = "sprites",
+    srcs = glob(["assets/sprites/*.png"]),
+    source_density = "mdpi",
+    strip_prefix = "assets/sprites",
+    target_densities = ["mdpi"],
+)
+
+# The title is written with DejaVu Serif Bold (assets/fonts/DejaVu-LICENSE).
+sgl_font_assets(
+    name = "fonts",
+    srcs = ["assets/fonts/DejaVuSerif-Bold.ttf"],
+    strip_prefix = "assets/fonts",
+)
+
+sgl_texture_atlas(
+    name = "sprite_atlas",
+    assets = [":sprites"],
+    extrusion = 2,
+    filter = "linear",
+    max_pages = 4,
+    max_texture_size = 2048,
+)
+
+sgl_audio_assets(
+    name = "audio",
+    srcs = glob(["assets/audio/*.wav"]),
+    strip_prefix = "assets/audio",
+)
+
+sgl_text_assets(
+    name = "texts",
+    srcs = glob(["assets/text/*"]),
+    strip_prefix = "assets/text",
+)
+
+ASSETS = [
+    ":audio",
+    ":fonts",
+    ":sprite_atlas",
+    ":texts",
+]
+
+sgl_core_library(
+    name = "core",
+    srcs = glob(["view/**/*.scala"]),
+    assets = ASSETS,
+    package = "kindlemark.core",
+    deps = [
+        ":game",
+        "@sgl//engines:sgl-gameobject",
+        "@sgl//modules/ui",
+    ],
+)
+
+sgl_desktop_lwjgl_app(
+    name = "desktop-lwjgl",
+    core_abstract_class = "kindlemark.core.AbstractApp",
+    data = ASSETS,
+    extra_mixins = ["kindlemark.core.GeneratedAssetsProvider"],
+    file_save = "kindlemark.save",
+    frame_height = 800,
+    frame_width = 1360,
+    main_class = "Main",
+    package = "kindlemark",
+    resizable = True,
+    window_title = "Kindlemark",
+    deps = [":core"],
+)
+
+sgl_html5_opengl_app(
+    name = "html5",
+    assets = ASSETS,
+    assets_strip_prefix = "assets",
+    # Tab chooses the next one who waits in the browser as well: the game fills
+    # the page, so there is nothing else for the browser to move its focus to.
+    browser_keys = [
+        "F5",
+        "F11",
+        "F12",
+    ],
+    core_abstract_class = "kindlemark.core.AbstractApp",
+    export_name = "Kindlemark",
+    extra_mixins = [
+        "kindlemark.core.GeneratedAssetsProvider",
+        "sgl.html5.LocalStorageSaveComponent",
+    ],
+    fullscreen = True,
+    main_class = "Main",
+    package = "kindlemark",
+    page_title = "Kindlemark",
+    static_folder = "static",
+    deps = [":core"],
+)
+
+sgl_desktop_native_app(
+    name = "desktop-native",
+    assets = ASSETS,
+    assets_strip_prefix = "assets",
+    backend_app = "NativeOpenGLApp",
+    core_abstract_class = "kindlemark.core.AbstractApp",
+    extra_mixins = [
+        "kindlemark.core.GeneratedAssetsProvider",
+        # There is no file save on native yet: games last as long as the process.
+        "sgl.MemorySaveComponent",
+    ],
+    frame_height = 800,
+    frame_width = 1360,
+    linkopts = [
+        "-lSDL2",
+        "-lSDL2_image",
+        "-lGLESv2",
+    ],
+    main_class = "Main",
+    package = "kindlemark",
+    use_screen2d = False,
+    deps = [":core"],
+)
+
+_HEADLESS_DEPS = [
+    ":core",
+    ":game",
+    "@sgl//backends/desktop-jvm-shared",
+    "@sgl//backends/headless-opengl:sgl-headless-opengl",
+    "@sgl//backends/lwjgl-shared:sgl-lwjgl-shared",
+    "@sgl//core:sgl-core",
+    "@sgl//engines:sgl-gameobject",
+    "@sgl//modules/ui",
+]
+
+# Draws scenes of the game to files, to look at.
+scala_binary(
+    name = "capture",
+    srcs = [
+        "test/Capture.scala",
+        "test/Headless.scala",
+        "test/Worlds.scala",
+    ],
+    data = ASSETS,
+    main_class = "kindlemark.Capture",
+    scalacopts = SGL_SCALACOPTS,
+    target_compatible_with = ["@platforms//os:linux"],
+    deps = _HEADLESS_DEPS,
+)
+
+scala_test(
+    name = "play-test",
+    size = "large",
+    srcs = [
+        "test/Headless.scala",
+        "test/PlaySuite.scala",
+        "test/Worlds.scala",
+    ],
+    env = {
+        "DISPLAY": "",
+        "EGL_PLATFORM": "surfaceless",
+        "LIBGL_ALWAYS_SOFTWARE": "1",
+        "WAYLAND_DISPLAY": "",
+    },
+    scalacopts = SGL_SCALACOPTS,
+    target_compatible_with = ["@platforms//os:linux"],
+    deps = _HEADLESS_DEPS,
+)
+
+# How much the engine and the game can take: see README.md.
+scala_binary(
+    name = "stress",
+    srcs = [
+        "test/Headless.scala",
+        "test/Stress.scala",
+        "test/Worlds.scala",
+    ],
+    data = ASSETS,
+    main_class = "kindlemark.Stress",
+    scalacopts = SGL_SCALACOPTS,
+    target_compatible_with = ["@platforms//os:linux"],
+    deps = _HEADLESS_DEPS,
+)
