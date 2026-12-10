@@ -42,7 +42,7 @@ downloads the rest.
 
     bazel run //:desktop-lwjgl     # a window, on the JVM
     bazel run //:html5             # http://localhost:8080
-    bazel run //:desktop-native    # needs clang, SDL2, SDL2_image and OpenGL ES
+    bazel run //:desktop-native    # needs clang, SDL2, SDL2_image, FreeType and OpenGL ES
 
 ## How it is made
 

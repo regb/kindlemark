@@ -27,11 +27,11 @@ jobs:
           disk-cache: ${{ github.workflow }}
           repository-cache: true
 
-      # Mesa for the headless OpenGL test; SDL2 and clang for the native target.
+      # Mesa for the headless OpenGL test; SDL2, FreeType and clang for the native target.
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes clang libegl1-mesa-dev libgl1-mesa-dri libglu1-mesa-dev libsdl2-dev libsdl2-image-dev
+          sudo apt-get install --yes clang libegl1-mesa-dev libfreetype-dev libgl1-mesa-dri libglu1-mesa-dev libsdl2-dev libsdl2-image-dev
 
       - name: Build
         run: bazel build //...
