@@ -1,4 +1,6 @@
-# Kindlemark
+![Kindlemark](docs/banner.png)
+
+**[Play it in the browser](https://regb.github.io/kindlemark/)**
 
 A 4X game of light and dark, small enough to be learned in one sitting. It is built with
 [SGL](https://github.com/regb/scala-game-library), the Scala Game Library, and was made to stress
@@ -9,12 +11,38 @@ light more. After ten days there are four nights, in which light shrinks and thi
 of the dark. Found cities, learn, trade with neighbors or fight them, and win by building the
 three parts of the Great Lantern, by taking every other city, or by score after 150 turns.
 
-    bazel run //:desktop-lwjgl     # a window, on the JVM
-    bazel run //:html5             # http://localhost:8080
-    bazel run //:desktop-native    # needs clang, SDL2, SDL2_image and OpenGL ES
+It runs on the desktop (JVM and native) and in the browser, from the same code.
+
+| | |
+| --- | --- |
+| ![A realm at turn 52](docs/screenshots/play.png) | ![The same lands at night](docs/screenshots/night.png) |
+| ![A city, and what it could make](docs/screenshots/city.png) | ![What there is to learn](docs/screenshots/science.png) |
+| ![The other nations](docs/screenshots/nations.png) | ![The guide, at the first city](docs/screenshots/guide.png) |
+
+## Playing
 
 A guide shows the first steps, one at a time, and points at where to press. It can be put away,
 and is in the Options. Help, with the key H, has the rules and the keys.
+
+Click one of yours to choose it, and right-click a tile to send it there. Drag to look around,
+and zoom with the wheel; on a touch screen, tap, drag and pinch. The keys:
+
+- Enter does what is left to do, or ends the turn. Tab chooses the next one who waits for
+  orders, Esc lets go of it or leaves a screen, and Z takes back what was done.
+- The arrows look around, and C looks at the capital. R opens the science, N the nations, H the
+  help and M the menu. Y shows what each tile gives.
+- For the one chosen: B founds a city, 1 to 6 improve the land, A works or explores alone,
+  F guards or sleeps, G goes somewhere, Space skips the turn and X wakes up.
+
+## Building
+
+It builds with [Bazel](https://bazel.build/): install
+[Bazelisk](https://github.com/bazelbuild/bazelisk), which downloads the pinned Bazel, and Bazel
+downloads the rest.
+
+    bazel run //:desktop-lwjgl     # a window, on the JVM
+    bazel run //:html5             # http://localhost:8080
+    bazel run //:desktop-native    # needs clang, SDL2, SDL2_image and OpenGL ES
 
 ## How it is made
 
@@ -69,7 +97,13 @@ against a local checkout of SGL instead, add this line to `.bazelrc.user`:
 
     common --override_module=sgl.bzl=/path/to/scala-game-library
 
-## License
+## Credits
+
+It began as a test of SGL on a game of the scope of [Unciv](https://github.com/yairm210/Unciv),
+the open-source take on Civilization V: cities, a tree of science, rivals, and the long game
+between them. It follows that genre with its own rules, world and art, and uses none of their code
+or assets.
 
 The code, and the pictures and sounds that it makes, are under the MIT license: see `LICENSE`.
-DejaVu Serif keeps its own license, in `assets/fonts/DejaVu-LICENSE`.
+DejaVu Serif keeps its own license, in `assets/fonts/DejaVu-LICENSE`. The banner and the
+screenshots are of the game, drawn by `bazel run //:capture`.
